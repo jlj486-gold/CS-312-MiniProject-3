@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title><%= title %></title>
+    <link rel="stylesheet" href="/css/style.css" />
+  </head>
+  <body>
+    <header>
+      <h1>Create New Post</h1>
+      <a class="button" href="/">Back</a>
+    </header>
+    <main>
+      <% if (error) { %>
+        <p class="error"><%= error %></p>
+      <% } %>
+      <form action="/posts" method="POST">
+        <label>
+          Title
+          <input type="text" name="title" value="<%= post.title || '' %>" required />
+        </label>
+        <label>
+          Content
+          <textarea name="content" rows="8" required><%= post.content || '' %></textarea>
+        </label>
+        <button class="button" type="submit">Create Post</button>
+      </form>
+    </main>
+  </body>
+</html>
